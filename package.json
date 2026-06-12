@@ -1,0 +1,22 @@
+{
+  "name": "figma-to-html-project",
+  "version": "2.0.0",
+  "description": "Template: Figma frames to pixel-perfect static HTML/CSS/JS via Claude Code agentic workflow with model routing and a numeric verify gate — plus a second-stage HTML-to-WordPress (ACF Flexible Content) conversion workflow.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "serve": "python3 -m http.server 8077 --directory",
+    "verify": "node scripts/verify.mjs",
+    "spec": "node scripts/spec.mjs",
+    "assemble": "node scripts/assemble.mjs",
+    "wp:scaffold": "node scripts/wp/scaffold.mjs",
+    "wp:merge-acf": "node scripts/wp/merge-acf.mjs",
+    "wp:verify": "node scripts/wp/verify.mjs",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "pixelmatch": "^7.2.0",
+    "playwright": "^1.60.0",
+    "pngjs": "^7.0.0"
+  }
+}

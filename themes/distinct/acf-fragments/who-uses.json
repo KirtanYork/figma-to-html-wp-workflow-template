@@ -1,0 +1,61 @@
+{
+  "key": "layout_who_uses",
+  "name": "who-uses",
+  "label": "Who Uses DISTINCT",
+  "display": "block",
+  "sub_fields": [
+    {
+      "key": "field_who_uses_pill",
+      "label": "Pill Label",
+      "name": "pill",
+      "type": "text",
+      "default_value": "Who Uses DISTINCT?"
+    },
+    {
+      "key": "field_who_uses_title",
+      "label": "Title",
+      "name": "title",
+      "type": "wysiwyg",
+      "media_upload": 0,
+      "toolbar": "basic",
+      "default_value": "<span class=\"who__title-teal\">Global Brands, Venues, and Agencies</span><br>Grow with DISTINCT"
+    },
+    {
+      "key": "field_who_uses_panel_title",
+      "label": "Panel Title",
+      "name": "panel_title",
+      "type": "text",
+      "default_value": "Experiential Agencies & Vendors"
+    },
+    {
+      "key": "field_who_uses_panel_desc",
+      "label": "Panel Description",
+      "name": "panel_desc",
+      "type": "textarea",
+      "new_lines": "",
+      "default_value": "Agencies and tech vendors need to be able to show clear value to the brands they work with. Experiential Managers and Analytics Leads use DISTINCT as an activation platform to:"
+    },
+    {
+      "key": "field_who_uses_cta_label",
+      "label": "CTA Label",
+      "name": "cta_label",
+      "type": "text",
+      "default_value": "Learn More"
+    },
+    {
+      "key": "field_who_uses_cta_url",
+      "label": "CTA URL",
+      "name": "cta_url",
+      "type": "url",
+      "default_value": "#"
+    },
+    {
+      "key": "field_who_uses_photo",
+      "label": "Panel Photo",
+      "name": "photo",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium"
+    }
+  ]
+}

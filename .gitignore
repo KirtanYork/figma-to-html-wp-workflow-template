@@ -1,0 +1,7 @@
+.env
+node_modules/
+screens/*/verify/
+screens/*/design.json
+screens/*/styles.json
+screens/*/variables.json
+.DS_Store

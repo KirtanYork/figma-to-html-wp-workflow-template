@@ -1,0 +1,63 @@
+{
+  "key": "layout_hero",
+  "name": "hero",
+  "label": "Hero",
+  "display": "block",
+  "sub_fields": [
+    {
+      "key": "field_hero_title",
+      "label": "Title",
+      "name": "title",
+      "type": "wysiwyg",
+      "default_value": "Live Data Intelligence for <span class=\"hero__title-accent\">Global Brands</span>",
+      "media_upload": 0,
+      "toolbar": "basic"
+    },
+    {
+      "key": "field_hero_copy",
+      "label": "Copy",
+      "name": "copy",
+      "type": "textarea",
+      "default_value": "Concerts. Tournaments. Fan zones. Consumers choose to show up. Then it's over. Intelligence from those moments disappear as quickly as it appeared. DISTINCT is built to turn what actually happened into declared behavioral intelligence that gets sharper with every moment.",
+      "new_lines": ""
+    },
+    {
+      "key": "field_hero_cta_label",
+      "label": "CTA Label",
+      "name": "cta_label",
+      "type": "text",
+      "default_value": "Unlock Your Live Moments"
+    },
+    {
+      "key": "field_hero_cta_url",
+      "label": "CTA URL",
+      "name": "cta_url",
+      "type": "url",
+      "default_value": "#"
+    },
+    {
+      "key": "field_hero_photo_1",
+      "label": "Collage Photo 1",
+      "name": "photo_1",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_hero_photo_2",
+      "label": "Collage Photo 2",
+      "name": "photo_2",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_hero_photo_3",
+      "label": "Collage Photo 3",
+      "name": "photo_3",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium"
+    }
+  ]
+}

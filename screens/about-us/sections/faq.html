@@ -1,0 +1,110 @@
+<section class="faq-section" aria-label="Frequently Asked Questions">
+  <div class="faq-inner">
+
+    <!-- Left column: label + heading + subtitle -->
+    <div class="faq-left">
+      <div class="chip chip--blue faq-chip"> Frequently Asked Questions</div>
+      <div class="faq-titles">
+        <h2 class="faq-heading">
+          <span>DISTINCT </span><span class="faq-heading__teal">FAQs</span>
+        </h2>
+        <p class="faq-subtitle">Here are some answers to common questions about our company.</p>
+      </div>
+    </div>
+
+    <!-- Right column: accordion items -->
+    <div class="faq-accordion" role="list">
+
+      <!-- Item 1: open by default -->
+      <div class="faq-group">
+        <div class="faq-item faq-item--open" role="listitem">
+          <button
+            class="faq-item__btn"
+            aria-expanded="true"
+            aria-controls="faq-answer-1"
+            id="faq-btn-1"
+          >
+            <span class="faq-item__question">What is DISTINCT Technologies?</span>
+            <span class="faq-item__icon" aria-hidden="true">
+              <img src="assets/svg/icon-10390-993.svg" alt="" width="20" height="20" />
+            </span>
+          </button>
+        </div>
+        <div class="faq-item__answer" id="faq-answer-1" role="region" aria-labelledby="faq-btn-1">
+          <p class="faq-item__answer-text">We're a software company. Our AI-enabled Live Data Intelligence platform provides the data infrastructure that enables global brands to convert real-time customer interactions into quantifiable ROI and lasting relationships.</p>
+        </div>
+      </div>
+
+      <!-- Item 2: closed -->
+      <div class="faq-item faq-item--closed" role="listitem">
+        <button
+          class="faq-item__btn"
+          aria-expanded="false"
+          aria-controls="faq-answer-2"
+          id="faq-btn-2"
+        >
+          <span class="faq-item__question">Where are you based?</span>
+          <span class="faq-item__icon" aria-hidden="true">
+            <img src="assets/svg/icon-10390-974.svg" alt="" width="20" height="20" />
+          </span>
+        </button>
+        <div class="faq-item__answer faq-item__answer--hidden" id="faq-answer-2" role="region" aria-labelledby="faq-btn-2"></div>
+      </div>
+
+      <!-- Item 3: closed -->
+      <div class="faq-item faq-item--closed" role="listitem">
+        <button
+          class="faq-item__btn"
+          aria-expanded="false"
+          aria-controls="faq-answer-3"
+          id="faq-btn-3"
+        >
+          <span class="faq-item__question">Are you hiring?</span>
+          <span class="faq-item__icon" aria-hidden="true">
+            <img src="assets/svg/icon-10390-981.svg" alt="" width="20" height="20" />
+          </span>
+        </button>
+        <div class="faq-item__answer faq-item__answer--hidden" id="faq-answer-3" role="region" aria-labelledby="faq-btn-3"></div>
+      </div>
+
+    </div><!-- /faq-accordion -->
+  </div><!-- /faq-inner -->
+
+  <script>
+  (function () {
+    var items = document.querySelectorAll('.faq-item');
+    items.forEach(function (item) {
+      var btn = item.querySelector('.faq-item__btn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        var answer = item.querySelector('.faq-item__answer') || (item.parentElement && item.parentElement.querySelector('.faq-item__answer:not(.faq-item__answer--hidden)'));
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(function (el) {
+          el.classList.remove('faq-item--open');
+          el.classList.add('faq-item--closed');
+          var elBtn = el.querySelector('.faq-item__btn');
+          if (elBtn) elBtn.setAttribute('aria-expanded', 'false');
+          // hide answers
+          var elAnswer = el.querySelector('.faq-item__answer');
+          if (elAnswer) elAnswer.classList.add('faq-item__answer--hidden');
+          // swap icon back to plus
+          var elIcon = el.querySelector('.faq-item__icon img');
+          if (elIcon && !elIcon.src.includes('993')) {
+            // keep plus icons as-is
+          }
+        });
+        // Handle grouped items (item 1 answer is in .faq-group sibling)
+        var group = btn.closest('.faq-group');
+        var thisAnswer = group ? group.querySelector('.faq-item__answer') : item.querySelector('.faq-item__answer');
+        if (!expanded) {
+          item.classList.remove('faq-item--closed');
+          item.classList.add('faq-item--open');
+          btn.setAttribute('aria-expanded', 'true');
+          if (thisAnswer) thisAnswer.classList.remove('faq-item__answer--hidden');
+        }
+      });
+    });
+  })();
+  </script>
+</section>

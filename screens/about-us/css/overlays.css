@@ -1,0 +1,54 @@
+/* BG Wave Pattern Overlay — node 10390:998
+   Page-level absolute: x=-69, y=1568, width=1578, height=391, z-index=0
+   MOUSE_ENTER → SMART_ANIMATE 5110ms GENTLE: Frame1 slides from x=1583.7 to x=-15.3 (delta=-1599px) */
+
+.bg-wave {
+  position: absolute;
+  left: -69px;
+  top: 1568px;
+  width: 1578px;
+  height: 391px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Rectangle 6 (#d9d9d9 gradient) is a luminance/alpha MASK on the bar group in
+   Figma, never a painted fill — painting it washed the band silver (QA verdict).
+   The bars sit off-screen right at default and are opacity 0.20, so the edge
+   fade is visually irrelevant; the mask layer is intentionally not rendered. */
+
+/* Frame 1 bars container — node I10390:998;10350:2346
+   Default position: left=1583.7px, top=-10.3px (off-screen to the right)
+   Hover dest 10350:2432 Frame1: left=-15.3px, top=-10.3px
+   translateX delta: -15.3 - 1583.7 = -1599px
+   Default state: translateX(0) → Frame1 at its natural left=1583.7px position
+   Hover state: translateX(-1599px) → Frame1 at left=-15.3px */
+.bg-wave__bars {
+  position: absolute;
+  left: 1583.7px;
+  top: -10.3px;
+  width: 1578px;
+  height: 385px;
+  opacity: 0.20;
+
+  /* Default state: bars at natural position (off-screen right) */
+  transform: translateX(0);
+
+  /* Hover animation: MOUSE_ENTER SMART_ANIMATE 5110ms GENTLE */
+  transition: transform 5110ms var(--ease-gentle);
+}
+
+/* Trigger: MOUSE_ENTER on the overlay itself is pointer-events:none so we can't hover it directly.
+   Hang on the nearest ancestor that receives pointer events — .page wrapper.
+   Since .bg-wave is inside .page which receives events, use .page:hover. */
+.page:hover .bg-wave__bars {
+  transform: translateX(-1599px);
+}
+
+/* Individual bars: 38.5px wide, position:absolute within .bg-wave__bars, fill=#020dfd */
+.bg-wave__bar {
+  position: absolute;
+  width: 38.5px;
+  background: var(--color-brand-blue); /* #020dfd */
+}

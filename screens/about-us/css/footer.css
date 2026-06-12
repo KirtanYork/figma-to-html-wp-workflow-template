@@ -1,0 +1,201 @@
+/* Footer — node 10863:8253
+   y=4327.1, height=336, fill=#06122b, VERTICAL, pad=64px 72px, gap=8, CLIP */
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 1440px;
+  padding: 64px 72px;
+  gap: 8px;
+  background: var(--color-bg-navy); /* #06122b */
+  overflow: clip;
+  position: relative;
+}
+
+/* Div [framer-3kzma5]: node I10863:8253;10863:8150
+   ROW gap=120, 1076x208, @(182,64) within footer
+   182px from inner edge = footer pad 72px + 110px extra. Use margin-left to shift. */
+.footer-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 120px;
+  width: 1076px;
+  /* Footer is align-items:center — centering alone puts this at x=182
+     (72 + (1296-1076)/2). A margin-left here double-shifts; don't add one. */
+}
+
+/* Left brand col: Div [framer-6lw5uu] — COL gap=20, 274x208, FILL */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 20px;
+  width: 274px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.footer-logo-link {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Paragraph block: node I10863:8253;10863:8153 — COL gap=0, 274px */
+.footer-desc {
+  width: 274px;
+}
+
+.footer-desc p {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-secondary); /* #d9dada */
+}
+
+/* Copyright: Inter 400 14px/21px #d9dada */
+.footer-copyright {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-secondary);
+}
+
+.footer-social-link {
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Right link groups: Div [framer-ki6sqc] node I10863:8253;10863:8157
+   ROW gap=120, szH=FILL.
+   Both brand and links-area are FILL in a 1076px row (gaps: 2×120, cta: 288).
+   Remaining = 548px → each FILL col = 274px.
+   Internal children: quick-links(76px) + gap(120) + support(112px) = 308px (overflows 274px container). */
+.footer-links-area {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 120px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Nav column: COL gap=12. Widths pinned to Figma (browser renders the 14px
+   headings narrower than Figma's text engine, which would shift column 2). */
+.footer-nav-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  /* Figma cols are szH=HUG and overflow their 274px FILL parent (76+120+112=308) —
+     shrink/wrap here caused a +21px drift of everything below the wrapped heading */
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: visible;
+}
+.footer-nav-col:nth-child(1) { width: 76px; }
+.footer-nav-col:nth-child(2) { width: 112px; }
+
+/* Column heading: Inter 700 14px/21px #ffffff */
+.footer-nav-heading {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-primary); /* #ffffff */
+}
+
+/* Nav list */
+.footer-nav-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* li inherits body 24px line-height — pin to the 21px link metrics */
+.footer-nav-col li {
+  line-height: 21px;
+}
+
+/* Nav links: Inter 400 14px/21px #d9dada */
+.footer-nav-col a {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-secondary); /* #d9dada */
+  text-decoration: none;
+}
+
+/* CTA col: Frame 8 node I10863:8253;10863:8170 — COL gap=24, 288x110 */
+.footer-cta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 24px;
+  width: 288px;
+  flex-shrink: 0;
+}
+
+/* CTA text: Inter 400 14px/21px #ffffff, 288px wide */
+.footer-cta-text {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-primary); /* #ffffff */
+  width: 288px;
+}
+
+/* Footer demo button: node I10863:8253;10863:8172
+   288x44, ROW gap=12, pad=10 24, fill=#020dfd, r=8
+   Hover variant 10258:2076: fill=#31c4ce, text=#020a0a, 496ms var(--ease-quick) */
+.footer-demo-btn {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 24px;
+  width: 288px;
+  background: var(--color-brand-blue); /* #020dfd */
+  color: var(--color-text-primary); /* #ffffff */
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  border-radius: var(--radius-sm); /* 8px */
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 496ms var(--ease-quick), color 496ms var(--ease-quick);
+}
+
+.footer-demo-btn:hover {
+  background: var(--color-accent-teal); /* #31c4ce — hover variant 10258:2076 */
+  color: var(--color-bg-page); /* #020a0a */
+}
+
+/* Arrow icon in footer button — white in default state, dark in hover state.
+   Hover variant 10258:2076 shows arrow fill=#020a0a (Vector stroke fill dark).
+   The exported SVG uses fill="white". Use invert() to flip white→black on hover. */
+.footer-btn-arrow {
+  flex-shrink: 0;
+  transition: filter 496ms var(--ease-quick);
+}
+
+.footer-demo-btn:hover .footer-btn-arrow {
+  filter: invert(1); /* white (#fff) → black (#000) ≈ #020a0a */
+}

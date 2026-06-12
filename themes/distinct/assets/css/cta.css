@@ -1,0 +1,76 @@
+/* ===== Section: CTA (Figma 10443:1315 @ y=6125, 1440x556) ===== */
+
+.cta {
+  background: var(--color-bg);
+  padding: 60px 72px;
+  overflow: hidden;
+}
+
+/* Rounded panel (10443:1316 "div.cta-con") */
+.cta__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 120px 112px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+/*
+ * Equalizer bars (Frame 2 #11798:3094, opacity 0.20) masked by the
+ * Rectangle 6 gradient (#d9d9d9 0% -> transparent 33%-75% -> #d9d9d9 100%,
+ * running right-to-left), so the bars only show near the panel edges.
+ * The wrapper replicates Rectangle 6's box: @(-41,16.1) 1535x532 in the panel.
+ */
+.cta__bars {
+  position: absolute;
+  left: -41px;
+  top: 16px;
+  width: 1535px;
+  height: 532px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 33%, transparent 75%, #000 100%);
+  mask-image: linear-gradient(to left, #000 0%, transparent 33%, transparent 75%, #000 100%);
+}
+
+/* Frame 2 sits at (-102,-14) within Group 3 / Rectangle 6 box */
+.cta__bars svg {
+  position: absolute;
+  left: -102px;
+  top: -14px;
+  width: 1738.6px;
+  height: 434px;
+  opacity: 0.2;
+}
+
+/* Frame 4 (10443:1361) */
+.cta__copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cta__title {
+  font: 700 64px/76.8px var(--font-heading);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.cta__title-accent {
+  color: var(--color-teal);
+}
+
+.cta__subtitle {
+  font: 400 18px/27px var(--font-body);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.cta__btn {
+  position: relative;
+}

@@ -1,0 +1,190 @@
+/* ===== Section: How It Works (Figma 10443:1140) ===== */
+.how {
+  background: var(--color-bg);
+  padding: 60px var(--page-pad);
+}
+
+/* Navy rounded panel (Figma "Background" 10443:1142) */
+.how__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding: 80px 48px;
+  background: var(--color-surface);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Decorative bar chart (Figma "Group 1" @(-69,481.1), opacity 0.26) */
+.how__bars {
+  position: absolute;
+  left: -69px;
+  top: 481.1px;
+  width: 1433.4px;
+  height: 385px;
+  max-width: none;
+  opacity: 0.26;
+  pointer-events: none;
+}
+
+/* ---- Header ---- */
+.how__header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 854px;
+  padding: 0 12px;
+}
+.how__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 16px;
+  background: rgba(2, 13, 253, 0.3);
+  border: 1px solid var(--color-primary);
+  color: var(--color-text);
+  font: 500 14px/21px var(--font-body);
+}
+.how__title {
+  font: 700 48px/57.6px var(--font-heading);
+  color: var(--color-text);
+  text-align: center;
+}
+.how__accent { color: var(--color-teal); }
+.how__subtitle {
+  width: 580px;
+  font: 400 16px/24px var(--font-body);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ---- Body: steps + media ---- */
+.how__body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  width: 1200px;
+}
+.how__steps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  width: 700px;
+}
+.how__grid {
+  display: flex;
+  flex-wrap: wrap;
+  width: 700px;
+}
+.how__step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 350px;
+  height: 210px;
+  padding: 24px 12px 0;
+}
+.how__num {
+  font: 400 14px/24px var(--font-jakarta);
+  color: var(--color-text-dim);
+}
+.how__step-title {
+  font: 700 24px/33.6px var(--font-heading);
+  letter-spacing: 0.2px;
+  color: var(--color-text);
+}
+.how__step-text {
+  font: 400 16px/24px var(--font-body);
+  color: var(--color-text-soft);
+}
+
+/* ---- Media card (Figma instance 10443:1218) ---- */
+.how__media {
+  position: relative;
+  width: 468px;
+  height: 496px;
+  flex: none;
+  overflow: hidden;
+}
+.how__photo {
+  position: absolute;
+  left: 98px;
+  top: 6px;
+  width: 364px;
+  height: 485px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* Glassmorphism notification card */
+.how__notif {
+  position: absolute;
+  left: 15px;
+  top: 301px;
+  width: 339.2px;
+  display: flex;
+  flex-direction: column;
+  gap: 11.5px;
+  padding: 18.3px;
+  background: linear-gradient(180deg, rgba(0, 3, 75, 0) 0%, #00034b 100%);
+  border: 1.1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9.2px;
+  -webkit-backdrop-filter: blur(22.9px);
+  backdrop-filter: blur(22.9px);
+  box-shadow: 0 28.6px 57.3px -13.7px rgba(0, 0, 0, 0.25);
+}
+.how__notif-head {
+  display: flex;
+  align-items: center;
+  gap: 9.2px;
+  padding-right: 31.2px;
+}
+.how__notif-icon {
+  width: 36.7px;
+  height: 36.7px;
+  border-radius: 13.8px;
+  flex: none;
+}
+.how__notif-title {
+  font: 700 16px/22.9px var(--font-grotesk);
+  letter-spacing: -0.4px;
+  color: var(--color-text);
+}
+.how__notif-sub {
+  font: 400 12.6px/20.5px var(--font-body);
+  color: #e2e8f0;
+}
+.how__notif-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 13.8px;
+  border-top: 1.1px solid rgba(255, 255, 255, 0.1);
+}
+.how__expires {
+  display: inline-flex;
+  align-items: center;
+  gap: 6.9px;
+  font: 700 11.5px/17.2px var(--font-body);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+.how__claim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.6px 13.8px;
+  background: var(--color-primary);
+  border-radius: 2.3px;
+  font: 700 11.5px/17.2px var(--font-body);
+  letter-spacing: -0.6px;
+  text-transform: uppercase;
+  color: var(--color-text);
+}

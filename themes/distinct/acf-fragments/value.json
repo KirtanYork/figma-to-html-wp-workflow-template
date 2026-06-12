@@ -1,0 +1,32 @@
+{
+  "key": "layout_value",
+  "name": "value",
+  "label": "DISTINCT Value",
+  "display": "block",
+  "sub_fields": [
+    {
+      "key": "field_value_pill",
+      "label": "Pill Label",
+      "name": "pill",
+      "type": "text",
+      "default_value": "DISTINCT Value"
+    },
+    {
+      "key": "field_value_heading",
+      "label": "Heading",
+      "name": "heading",
+      "type": "wysiwyg",
+      "media_upload": 0,
+      "toolbar": "basic",
+      "default_value": "The Data You&rsquo;re Missing at Every <span class=\"value__accent\">Live Event</span>"
+    },
+    {
+      "key": "field_value_lede",
+      "label": "Lede Paragraph",
+      "name": "lede",
+      "type": "textarea",
+      "new_lines": "",
+      "default_value": "Traditional marketing technology was built for digital customer interactions. DISTINCT brings that rich, online level of intelligence to offline brand experiences."
+    }
+  ]
+}

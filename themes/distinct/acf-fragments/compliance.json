@@ -1,0 +1,17 @@
+{
+  "key": "layout_compliance",
+  "name": "compliance",
+  "label": "Compliance",
+  "display": "block",
+  "sub_fields": [
+    {
+      "key": "field_compliance_heading",
+      "label": "Heading",
+      "name": "heading",
+      "type": "wysiwyg",
+      "media_upload": 0,
+      "toolbar": "basic",
+      "default_value": "<span class=\"compliance__heading-lead\">Fully Compliant</span> Data Intelligence"
+    }
+  ]
+}

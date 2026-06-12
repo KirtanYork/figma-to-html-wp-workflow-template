@@ -1,0 +1,69 @@
+{
+  "key": "layout_resources",
+  "name": "resources",
+  "label": "Resources",
+  "display": "block",
+  "sub_fields": [
+    {
+      "key": "field_resources_title",
+      "label": "Title",
+      "name": "title",
+      "type": "wysiwyg",
+      "default_value": "Latest <span class=\"resources__title-accent\">Resources</span>",
+      "media_upload": 0,
+      "toolbar": "basic"
+    },
+    {
+      "key": "field_resources_feature_badge",
+      "label": "Feature Badge",
+      "name": "feature_badge",
+      "type": "text",
+      "default_value": "Live Data"
+    },
+    {
+      "key": "field_resources_feature_title",
+      "label": "Feature Title",
+      "name": "feature_title",
+      "type": "text",
+      "default_value": "Maximize ROI with Live Data: DISTINCT's Success Story"
+    },
+    {
+      "key": "field_resources_feature_excerpt",
+      "label": "Feature Excerpt",
+      "name": "feature_excerpt",
+      "type": "textarea",
+      "default_value": "Discover how DISTINCT helped a global brand increase ROI by 30% using live data intelligence. Learn about their innovative strategies and the future of event marketing.",
+      "new_lines": ""
+    },
+    {
+      "key": "field_resources_feature_image",
+      "label": "Feature Image",
+      "name": "feature_image",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_resources_author_avatar",
+      "label": "Author Avatar",
+      "name": "author_avatar",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_resources_author_name",
+      "label": "Author Name",
+      "name": "author_name",
+      "type": "text",
+      "default_value": "Ava Sharma"
+    },
+    {
+      "key": "field_resources_date",
+      "label": "Date",
+      "name": "date",
+      "type": "text",
+      "default_value": "November 7, 2024"
+    }
+  ]
+}

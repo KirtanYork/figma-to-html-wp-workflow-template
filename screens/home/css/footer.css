@@ -1,0 +1,95 @@
+/* ===== Section: Footer (Figma 10863:8201 @ y=6681, 1440x336) ===== */
+
+.footer {
+  background: var(--color-surface);
+  padding: 64px 72px;
+}
+
+/* Inner row (10863:8150): 1076px wide, centered in the 1440 page */
+.footer__inner {
+  width: 1076px;
+  max-width: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Brand column (10863:8151): 274px */
+.footer__brand {
+  width: 274px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.footer__logo img {
+  width: 131px;
+  height: 32px;
+}
+
+.footer__blurb,
+.footer__copyright {
+  font: 400 14px/21px var(--font-body);
+  color: var(--color-text-muted);
+}
+
+.footer__social {
+  display: block;
+  transition: opacity 0.3s var(--ease-gentle);
+}
+
+.footer__social:hover {
+  opacity: 0.75;
+}
+
+/* Link columns (10863:8157): starts 120px after brand, 120px between cols */
+.footer__nav {
+  display: flex;
+  gap: 120px;
+  margin-left: 120px;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__heading {
+  font: 700 14px/21px var(--font-body);
+  color: var(--color-text);
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__links a {
+  font: 400 14px/21px var(--font-body);
+  color: var(--color-text-muted);
+  transition: color 0.3s var(--ease-gentle);
+}
+
+.footer__links a:hover {
+  color: var(--color-text);
+}
+
+/* CTA column (10863:8170): 288px, pinned to the right edge */
+.footer__cta {
+  width: 288px;
+  flex: none;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.footer__cta-text {
+  font: 400 14px/21px var(--font-body);
+  color: var(--color-text);
+}

@@ -1,0 +1,104 @@
+/* ============ Design tokens (from Figma "Distinct Website" home, node 10443:969) ============ */
+:root {
+  /* Colors */
+  --color-bg: #020a0a;
+  --color-surface: #06122b;
+  --color-panel-border: #0c2457;
+  --color-line: #00034b;
+  --color-primary: #020dfd;
+  --color-primary-light: #4d55fd;
+  --color-teal: #31c4ce;
+  --color-green: #00d492;
+  --color-orange: #ff9800;
+  --color-text: #ffffff;
+  --color-text-muted: #d9dada;
+  --color-text-dim: #b3b5b5;
+  --color-text-soft: #f2f2f2;
+
+  /* Typography */
+  --font-heading: 'Rethink Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-grotesk: 'Space Grotesk', sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+
+  /* Layout */
+  --content-width: 1296px;
+  --page-pad: 72px;
+
+  /* Motion (Figma Smart Animate easings) */
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-quick: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ============ Reset ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  position: relative;
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; }
+
+/* ============ Layout helpers ============ */
+.container { max-width: var(--content-width); margin-inline: auto; }
+
+/* Full-page 1px vertical guide lines at the container edges (Figma: "Vertical lines") */
+.page-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.page-lines .container { position: relative; height: 100%; }
+.page-lines .container::before,
+.page-lines .container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-line);
+}
+.page-lines .container::before { left: 0; }
+.page-lines .container::after { right: 0; }
+
+/* Sections that paint above the guide lines (Figma layer order: Section 6 + Footer) */
+.above-lines { position: relative; z-index: 4; }
+
+/* Generic section pill/badge ("DISTINCT Value", "How It Works", "About Us") */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--color-primary);
+  color: var(--color-text);
+  font: 700 12px/18px var(--font-body);
+}
+
+/* Primary CTA button (Figma "Button" component, fill #020dfd, r=8, pad 10x24) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-text);
+  font: 500 16px/24px var(--font-body);
+  white-space: nowrap;
+  transition: background 0.5s var(--ease-quick), transform 0.5s var(--ease-quick);
+}
+.btn-primary:hover { background: var(--color-primary-light); }
+.btn-primary .btn-arrow { transition: transform 0.5s var(--ease-quick); }
+.btn-primary:hover .btn-arrow { transform: translateX(4px); }

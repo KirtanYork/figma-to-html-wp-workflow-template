@@ -1,0 +1,64 @@
+/* ===== Main Nav (Figma 10443:1365) ===== */
+/* Transparent bar absolutely positioned over the hero; 1px #00034b rule below. */
+
+.nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 16px var(--page-pad);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.nav__logo { flex: none; }
+
+/* Links block fills the space between logo and CTA, links centered inside it
+   (Figma "List:margin" FILL + cross-axis CENTER, pad 0 16) */
+.nav__menu {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  min-width: 0;
+}
+
+.nav__list { display: flex; }
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 24px;
+  font: 400 16px/24px var(--font-body);
+  color: var(--color-text);
+  box-shadow: inset 0 -1px 0 rgba(2, 13, 253, 0);
+  transition:
+    box-shadow 0.3s var(--ease-gentle),
+    background-color 0.3s var(--ease-gentle);
+}
+
+/* Active item: weight 600 + 1px #020dfd inside-stroke underline (Figma stroke INSIDE w=1) */
+.nav__link--active {
+  font-weight: 600;
+  box-shadow: inset 0 -1px 0 var(--color-primary);
+}
+
+/* Figma ON_HOVER variant (dest 10440:916): smooth shift on the other links */
+.nav__link:not(.nav__link--active):hover {
+  background-color: rgba(2, 13, 253, 0.1);
+  box-shadow: inset 0 -1px 0 var(--color-primary);
+}
+
+/* Contact Us — Figma Button: fill #020dfd, r=8, pad 10x24, Inter 500 16/24,
+   ON_HOVER smart-animate 0.7s QUICK (base .btn-primary supplies hover color) */
+.nav__cta {
+  flex: none;
+  transition-duration: 0.7s;
+}

@@ -1,0 +1,607 @@
+{
+  "I12884:2920;11082:7284": {
+    "name": "Tech Environment",
+    "file": "img/tech-environment-I12884-2920;11082:7284.png",
+    "format": "png",
+    "box": {
+      "x": -1530,
+      "y": 474.402099609375,
+      "width": 276.6944885253906,
+      "height": 245.57688903808594
+    }
+  },
+  "I12884:2920;11082:7285": {
+    "name": "Tech Environment",
+    "file": "img/tech-environment-I12884-2920;11082:7285.png",
+    "format": "png",
+    "box": {
+      "x": -1530,
+      "y": 300.3115234375,
+      "width": 276.64776611328125,
+      "height": 155.6143798828125
+    }
+  },
+  "I12884:2920;11082:7286": {
+    "name": "Tech Environment",
+    "file": "img/tech-environment-I12884-2920;11082:7286.png",
+    "format": "png",
+    "box": {
+      "x": -1236.4853515625,
+      "y": 302.0233154296875,
+      "width": 234.6436767578125,
+      "height": 356.5910949707031
+    }
+  },
+  "I10443:1051;10302:3169": {
+    "name": "image",
+    "file": "img/image-I10443-1051;10302:3169.png",
+    "format": "png",
+    "box": {
+      "x": -2152,
+      "y": 2283,
+      "width": 360,
+      "height": 126.94999694824219
+    }
+  },
+  "I10443:1051;10302:3176": {
+    "name": "image",
+    "file": "img/image-I10443-1051;10302:3176.png",
+    "format": "png",
+    "box": {
+      "x": -1720,
+      "y": 2283,
+      "width": 360,
+      "height": 126.94999694824219
+    }
+  },
+  "I10443:1051;10302:3183": {
+    "name": "image",
+    "file": "img/image-I10443-1051;10302:3183.png",
+    "format": "png",
+    "box": {
+      "x": -1288,
+      "y": 2283,
+      "width": 360,
+      "height": 126.94999694824219
+    }
+  },
+  "I10443:1051;10467:1563": {
+    "name": "Experiential Agencies & Vendors",
+    "file": "img/experiential-agencies-vendors-I10443-1051;10467:1563.png",
+    "format": "png",
+    "box": {
+      "x": -1566,
+      "y": 2604,
+      "width": 630,
+      "height": 444
+    }
+  },
+  "I10443:1051;10467:1514": {
+    "name": "sarah avatar",
+    "file": "img/sarah-avatar-I10443-1051;10467:1514.png",
+    "format": "png",
+    "box": {
+      "x": -1576.8543701171875,
+      "y": 2635.67333984375,
+      "width": 35.93055725097656,
+      "height": 35.93055725097656
+    }
+  },
+  "I10443:1218;10332:1110": {
+    "name": "ImageWithFallback",
+    "file": "img/imagewithfallback-I10443-1218;10332:1110.png",
+    "format": "png",
+    "box": {
+      "x": -1310,
+      "y": 3825.949951171875,
+      "width": 364,
+      "height": 485
+    }
+  },
+  "10443:1276": {
+    "name": "Resource Image",
+    "file": "img/resource-image-10443-1276.png",
+    "format": "png",
+    "box": {
+      "x": -2184,
+      "y": 5364.9501953125,
+      "width": 617,
+      "height": 420
+    }
+  },
+  "10443:1285": {
+    "name": "headshot of a young man, Peter Parker style, smiling, professional",
+    "file": "img/headshot-of-a-young-man-peter-parker-style-smiling-professio-10443-1285.png",
+    "format": "png",
+    "box": {
+      "x": -2184,
+      "y": 5967.9501953125,
+      "width": 40,
+      "height": 40
+    }
+  },
+  "10443:1292": {
+    "name": "Thumbnail",
+    "file": "img/thumbnail-10443-1292.png",
+    "format": "png",
+    "box": {
+      "x": -1503,
+      "y": 5364.9501953125,
+      "width": 200,
+      "height": 200
+    }
+  },
+  "10443:1299": {
+    "name": "Thumbnail",
+    "file": "img/thumbnail-10443-1299.png",
+    "format": "png",
+    "box": {
+      "x": -1503,
+      "y": 5596.9501953125,
+      "width": 200,
+      "height": 200
+    }
+  },
+  "10443:1306": {
+    "name": "Thumbnail",
+    "file": "img/thumbnail-10443-1306.png",
+    "format": "png",
+    "box": {
+      "x": -1503,
+      "y": 5828.9501953125,
+      "width": 200,
+      "height": 200
+    }
+  },
+  "I12884:2913;10206:5959": {
+    "name": "Arrow",
+    "file": "svg/arrow-I12884-2913;10206:5959.svg",
+    "format": "svg",
+    "box": {
+      "x": -1948,
+      "y": 688.5,
+      "width": 24,
+      "height": 24
+    }
+  },
+  "I12884:2920;11082:7302": {
+    "name": "Overlay",
+    "file": "svg/overlay-I12884-2920;11082:7302.svg",
+    "format": "svg",
+    "box": {
+      "x": -1210.296875,
+      "y": 627.9539184570312,
+      "width": 26.912534713745117,
+      "height": 26.912534713745117
+    }
+  },
+  "I12884:2920;11082:7310": {
+    "name": "Container",
+    "file": "svg/container-I12884-2920;11082:7310.svg",
+    "format": "svg",
+    "box": {
+      "x": -1210.296875,
+      "y": 720.11962890625,
+      "width": 10.11848258972168,
+      "height": 11.804896354675293
+    }
+  },
+  "I12884:2920;11082:7318": {
+    "name": "Container",
+    "file": "svg/container-I12884-2920;11082:7318.svg",
+    "format": "svg",
+    "box": {
+      "x": -1558.5638427734375,
+      "y": 261.53759765625,
+      "width": 30.27660369873047,
+      "height": 30.27660369873047
+    }
+  },
+  "I12884:2920;11082:7618": {
+    "name": "Icon",
+    "file": "svg/icon-I12884-2920;11082:7618.svg",
+    "format": "svg",
+    "box": {
+      "x": -1203,
+      "y": 295.035400390625,
+      "width": 16,
+      "height": 21
+    }
+  },
+  "10487:2792": {
+    "name": "Circle pulse",
+    "file": "svg/circle-pulse-10487-2792.svg",
+    "format": "svg",
+    "box": {
+      "x": -1217,
+      "y": 442,
+      "width": 96,
+      "height": 96
+    }
+  },
+  "10487:2899": {
+    "name": "Circle pulse",
+    "file": "svg/circle-pulse-10487-2899.svg",
+    "format": "svg",
+    "box": {
+      "x": -1448,
+      "y": 342,
+      "width": 96,
+      "height": 96
+    }
+  },
+  "I10500:1461;10500:1385": {
+    "name": "SVG",
+    "file": "svg/svg-I10500-1461;10500:1385.svg",
+    "format": "svg",
+    "box": {
+      "x": -1107.25,
+      "y": 1045.9342041015625,
+      "width": 160,
+      "height": 160
+    }
+  },
+  "I10500:1461;10500:1389": {
+    "name": "Overlay+Border+Shadow+OverlayBlur",
+    "file": "svg/overlay-border-shadow-overlayblur-I10500-1461;10500:1389.svg",
+    "format": "svg",
+    "box": {
+      "x": -1075.25,
+      "y": 1077.9342041015625,
+      "width": 96,
+      "height": 96
+    }
+  },
+  "11318:1650": {
+    "name": "Frame",
+    "file": "svg/frame-11318-1650.svg",
+    "format": "svg",
+    "box": {
+      "x": -2156,
+      "y": 1381,
+      "width": 64,
+      "height": 64
+    }
+  },
+  "11318:1655": {
+    "name": "Frame",
+    "file": "svg/frame-11318-1655.svg",
+    "format": "svg",
+    "box": {
+      "x": -1512,
+      "y": 1381,
+      "width": 64,
+      "height": 64
+    }
+  },
+  "11318:1661": {
+    "name": "Frame",
+    "file": "svg/frame-11318-1661.svg",
+    "format": "svg",
+    "box": {
+      "x": -2156,
+      "y": 1615,
+      "width": 64,
+      "height": 64
+    }
+  },
+  "11318:1665": {
+    "name": "Frame",
+    "file": "svg/frame-11318-1665.svg",
+    "format": "svg",
+    "box": {
+      "x": -1512,
+      "y": 1615,
+      "width": 64,
+      "height": 64
+    }
+  },
+  "I10443:1051;10504:1820": {
+    "name": "Circle pulse",
+    "file": "svg/circle-pulse-I10443-1051;10504:1820.svg",
+    "format": "svg",
+    "box": {
+      "x": -1349,
+      "y": 2815.52734375,
+      "width": 96,
+      "height": 96
+    }
+  },
+  "I10443:1051;10467:1645": {
+    "name": "Container",
+    "file": "svg/container-I10443-1051;10467:1645.svg",
+    "format": "svg",
+    "box": {
+      "x": -1300.6156005859375,
+      "y": 2883.91162109375,
+      "width": 32.76214599609375,
+      "height": 32.76214599609375
+    }
+  },
+  "11156:8690": {
+    "name": "ccpa.36a9820b 1",
+    "file": "svg/ccpa-36a9820b-1-11156-8690.svg",
+    "format": "svg",
+    "box": {
+      "x": -1886,
+      "y": 3328.949951171875,
+      "width": 100,
+      "height": 100
+    }
+  },
+  "11156:8701": {
+    "name": "ccpa.36a9820b 3",
+    "file": "svg/ccpa-36a9820b-3-11156-8701.svg",
+    "format": "svg",
+    "box": {
+      "x": -1738,
+      "y": 3328.949951171875,
+      "width": 100,
+      "height": 100
+    }
+  },
+  "11156:8712": {
+    "name": "ccpa.36a9820b 2",
+    "file": "svg/ccpa-36a9820b-2-11156-8712.svg",
+    "format": "svg",
+    "box": {
+      "x": -1590,
+      "y": 3328.949951171875,
+      "width": 100,
+      "height": 100
+    }
+  },
+  "11156:8722": {
+    "name": "cpra.4c995206 2",
+    "file": "svg/cpra-4c995206-2-11156-8722.svg",
+    "format": "svg",
+    "box": {
+      "x": -1442,
+      "y": 3328.949951171875,
+      "width": 100,
+      "height": 100
+    }
+  },
+  "11156:8735": {
+    "name": "cpra.4c995206 1",
+    "file": "svg/cpra-4c995206-1-11156-8735.svg",
+    "format": "svg",
+    "box": {
+      "x": -1294,
+      "y": 3328.949951171875,
+      "width": 100,
+      "height": 100
+    }
+  },
+  "I10443:1217;10206:5959": {
+    "name": "Arrow",
+    "file": "svg/arrow-I10443-1217;10206:5959.svg",
+    "format": "svg",
+    "box": {
+      "x": -1900,
+      "y": 4281.9501953125,
+      "width": 24,
+      "height": 24
+    }
+  },
+  "I10443:1218;10332:1176": {
+    "name": "Overlay",
+    "file": "svg/overlay-I10443-1218;10332:1176.svg",
+    "format": "svg",
+    "box": {
+      "x": -1373.5208740234375,
+      "y": 4140.42919921875,
+      "width": 36.66666793823242,
+      "height": 36.66666793823242
+    }
+  },
+  "I10443:1218;10332:1184": {
+    "name": "Container",
+    "file": "svg/container-I10443-1218;10332:1184.svg",
+    "format": "svg",
+    "box": {
+      "x": -1373.5208740234375,
+      "y": 4242.4736328125,
+      "width": 12.03125,
+      "height": 14.036458015441895
+    }
+  },
+  "I10508:3779;10508:4038": {
+    "name": "Avatar",
+    "file": "svg/avatar-I10508-3779;10508:4038.svg",
+    "format": "svg",
+    "box": {
+      "x": -2033,
+      "y": 4697.91943359375,
+      "width": 40,
+      "height": 40
+    }
+  },
+  "I10508:3779;10508:4047": {
+    "name": "Icon",
+    "file": "svg/icon-I10508-3779;10508:4047.svg",
+    "format": "svg",
+    "box": {
+      "x": -2024,
+      "y": 4772.22216796875,
+      "width": 13.5563383102417,
+      "height": 13.5563383102417
+    }
+  },
+  "I10508:3779;10508:4052": {
+    "name": "Icon",
+    "file": "svg/icon-I10508-3779;10508:4052.svg",
+    "format": "svg",
+    "box": {
+      "x": -1936.7606201171875,
+      "y": 4772.22216796875,
+      "width": 13.5563383102417,
+      "height": 13.5563383102417
+    }
+  },
+  "I10508:3779;10508:4057": {
+    "name": "Icon",
+    "file": "svg/icon-I10508-3779;10508:4057.svg",
+    "format": "svg",
+    "box": {
+      "x": -2024,
+      "y": 4807.9052734375,
+      "width": 13.5563383102417,
+      "height": 13.5563383102417
+    }
+  },
+  "I10508:3779;10508:4061": {
+    "name": "Icon",
+    "file": "svg/icon-I10508-3779;10508:4061.svg",
+    "format": "svg",
+    "box": {
+      "x": -1931.7606201171875,
+      "y": 4807.9052734375,
+      "width": 13.5563383102417,
+      "height": 13.5563383102417
+    }
+  },
+  "I10508:3779;10508:4068": {
+    "name": "Icon",
+    "file": "svg/icon-I10508-3779;10508:4068.svg",
+    "format": "svg",
+    "box": {
+      "x": -2024,
+      "y": 4843.58837890625,
+      "width": 13.5563383102417,
+      "height": 13.5563383102417
+    }
+  },
+  "I10508:3779;10508:4080": {
+    "name": "Container",
+    "file": "svg/container-I10508-3779;10508:4080.svg",
+    "format": "svg",
+    "box": {
+      "x": -1726,
+      "y": 4868.4501953125,
+      "width": 54.2253532409668,
+      "height": 54.2253532409668
+    }
+  },
+  "I10508:3779;10508:4095": {
+    "name": "Container",
+    "file": "svg/container-I10508-3779;10508:4095.svg",
+    "format": "svg",
+    "box": {
+      "x": -2139.225341796875,
+      "y": 4886.4501953125,
+      "width": 54.2253532409668,
+      "height": 54.2253532409668
+    }
+  },
+  "I10508:3779;10508:4107": {
+    "name": "Container",
+    "file": "svg/container-I10508-3779;10508:4107.svg",
+    "format": "svg",
+    "box": {
+      "x": -2157,
+      "y": 4640.4501953125,
+      "width": 54.2253532409668,
+      "height": 54.2253532409668
+    }
+  },
+  "I10508:3779;10508:4120": {
+    "name": "Container",
+    "file": "svg/container-I10508-3779;10508:4120.svg",
+    "format": "svg",
+    "box": {
+      "x": -1738,
+      "y": 4658.4501953125,
+      "width": 54.2253532409668,
+      "height": 54.2253532409668
+    }
+  },
+  "I10508:3779;10508:4131": {
+    "name": "Container",
+    "file": "svg/container-I10508-3779;10508:4131.svg",
+    "format": "svg",
+    "box": {
+      "x": -1939.838623046875,
+      "y": 4547.4501953125,
+      "width": 54.2253532409668,
+      "height": 54.2253532409668
+    }
+  },
+  "I10508:3779;10508:4147": {
+    "name": "Container",
+    "file": "svg/container-I10508-3779;10508:4147.svg",
+    "format": "svg",
+    "box": {
+      "x": -1881.225341796875,
+      "y": 4994.4501953125,
+      "width": 54.2253532409668,
+      "height": 54.2253532409668
+    }
+  },
+  "I10508:3779;10548:4276": {
+    "name": "Icon",
+    "file": "svg/icon-I10508-3779;10548:4276.svg",
+    "format": "svg",
+    "box": {
+      "x": -1992.30322265625,
+      "y": 4963.34912109375,
+      "width": 13.5563383102417,
+      "height": 13.5563383102417
+    }
+  },
+  "I10443:1364;10206:5959": {
+    "name": "Arrow",
+    "file": "svg/arrow-I10443-1364;10206:5959.svg",
+    "format": "svg",
+    "box": {
+      "x": -1444,
+      "y": 6466.9501953125,
+      "width": 24,
+      "height": 24
+    }
+  },
+  "I10863:8201;10863:8152": {
+    "name": "Distinct Logo",
+    "file": "svg/distinct-logo-I10863-8201;10863:8152.svg",
+    "format": "svg",
+    "box": {
+      "x": -2078,
+      "y": 6744.9501953125,
+      "width": 131,
+      "height": 32
+    }
+  },
+  "I10863:8201;10863:8156": {
+    "name": "LinkedIn",
+    "file": "svg/linkedin-I10863-8201;10863:8156.svg",
+    "format": "svg",
+    "box": {
+      "x": -2078,
+      "y": 6920.9501953125,
+      "width": 32,
+      "height": 32
+    }
+  },
+  "I10863:8201;10863:8172;10206:5959": {
+    "name": "Arrow",
+    "file": "svg/arrow-I10863-8201;10863:8172;10206:5959.svg",
+    "format": "svg",
+    "box": {
+      "x": -1050,
+      "y": 6820.9501953125,
+      "width": 24,
+      "height": 24
+    }
+  },
+  "I10443:1365;10440:876": {
+    "name": "Distinct Logo",
+    "file": "svg/distinct-logo-I10443-1365;10440:876.svg",
+    "format": "svg",
+    "box": {
+      "x": -2176,
+      "y": 28,
+      "width": 131,
+      "height": 32
+    }
+  }
+}
