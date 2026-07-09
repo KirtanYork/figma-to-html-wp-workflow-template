@@ -5,3 +5,6 @@ screens/*/design.json
 screens/*/styles.json
 screens/*/variables.json
 .DS_Store
+
+# ruflo daemon runtime artifacts
+.claude-flow/

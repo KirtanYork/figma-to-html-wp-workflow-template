@@ -1,0 +1,87 @@
+// PROBLEM section — two columns under a top rule + big bordered callout.
+@use 'shared/scss/base/tokens' as t;
+@use 'shared/scss/base/typography' as type;
+@use 'shared/scss/utilities/mixins' as *;
+
+.problem {
+  position: relative;
+  overflow: hidden;
+  background: t.$color-charcoal;
+
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    gap: rem(48);
+    position: relative;
+    z-index: 1;
+    @include respond-to('lg') { flex-direction: row; align-items: flex-start; gap: rem(120); }
+  }
+
+  &__col {
+    border-top: 1px solid rgba(t.$color-white, 0.2);
+    padding-top: rem(30);
+  }
+  &__col--head {
+    display: flex;
+    flex-direction: column;
+    gap: rem(24);
+    @include respond-to('md') { flex-direction: row; gap: rem(60); }
+    @include respond-to('lg') { width: rem(539); flex-shrink: 0; }
+  }
+  &__col--body {
+    display: flex;
+    flex-direction: column;
+    gap: rem(40);
+    @include respond-to('lg') { flex: 1 0 0; min-width: 0; gap: rem(62); }
+  }
+
+  &__title {
+    @include type.h2;
+    text-transform: uppercase;
+    color: t.$color-white;
+    @include respond-to('md') { width: rem(387); }
+    .muted { color: rgba(t.$color-white, 0.6); }
+  }
+
+  &__lines {
+    display: flex;
+    flex-direction: column;
+    gap: rem(4);
+    @include type.body-2;
+    color: rgba(t.$color-white, 0.6);
+    max-width: rem(560);
+  }
+
+  &__callout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: rem(10);
+    width: 100%;
+    max-width: rem(463);
+    min-height: rem(121);
+    padding: rem(16) rem(48);
+    background: rgba(t.$color-white, 0.05);
+    border: 2px solid rgba(t.$color-white, 0.2);
+    font-family: t.$font-display;
+    font-weight: t.$fw-bold;
+    // sized to hold one line in the box with the wider Archivo Black substitute
+    // (Druk renders this at 56px — see report.md)
+    @include fluid('font-size', 26, 36);
+    line-height: 1.142;
+    letter-spacing: rem(1.15);
+    text-transform: uppercase;
+    color: t.$color-white;
+    text-align: center;
+  }
+
+  &__stars {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(22.5rem, 55vw);
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+  }
+}

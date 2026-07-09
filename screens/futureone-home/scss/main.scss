@@ -1,0 +1,31 @@
+// FutureOne homepage — SCSS entry manifest.
+// Shared design system + shared components are @use'd from the repo root
+// (build.mjs adds loadPaths); only this screen's sections live locally.
+
+@use 'shared/scss/utilities/mixins' as *;
+@use 'shared/scss/base/reset';
+@use 'shared/scss/base/tokens' as t;
+@use 'shared/scss/base/typography' as type;
+@use 'shared/scss/base/root';
+@use 'shared/scss/layout/container';
+@use 'shared/scss/layout/section';
+@use 'base/fonts';
+
+// --- shared components (added as they are built + registered) ---
+@use 'shared/scss/components/button';
+@use 'shared/scss/components/eyebrow';
+@use 'shared/scss/components/card';
+@use 'shared/scss/components/cat-row';
+@use 'shared/scss/components/feature-card';
+
+// --- sections (added as they are built) ---
+@use 'sections/nav';
+@use 'sections/hero';
+@use 'sections/problem';
+@use 'sections/platform';
+@use 'sections/who';
+@use 'sections/features';
+@use 'sections/story';
+@use 'sections/faq';
+@use 'sections/final-cta';
+@use 'sections/footer';

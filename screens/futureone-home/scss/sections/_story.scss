@@ -1,0 +1,42 @@
+// STORY — full-bleed split: white text panel left, photo (orange gradient) right.
+@use 'shared/scss/base/tokens' as t;
+@use 'shared/scss/base/typography' as type;
+@use 'shared/scss/utilities/mixins' as *;
+
+.story {
+  display: flex;
+  flex-direction: column;
+  background: #f5f2ed;
+  @include respond-to('lg') { flex-direction: row; align-items: stretch; }
+
+  &__content {
+    background: t.$color-white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: rem(72) rem(24);
+    @include respond-to('md') { padding: rem(96) rem(40); }
+    @include respond-to('lg') { flex: 1 0 0; min-width: 0; padding: rem(120) rem(24) rem(120) rem(80); }
+  }
+  &__inner { display: flex; flex-direction: column; gap: rem(12); max-width: rem(578); }
+  &__title {
+    @include type.h2; text-transform: uppercase; color: t.$color-charcoal;
+    .muted { color: rgba(t.$color-charcoal, 0.6); }
+  }
+  &__body { @include type.body-2; color: rgba(t.$color-charcoal, 0.7); }
+
+  &__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 723 / 460;
+    @include respond-to('lg') { width: rem(723); flex-shrink: 0; aspect-ratio: 723 / 588; }
+    img { width: 100%; height: 100%; object-fit: cover; }
+    &::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(50deg, rgba(255, 92, 0, 0.6) 0%, rgba(255, 92, 0, 0) 55%);
+      mix-blend-mode: hard-light;
+      pointer-events: none;
+    }
+  }
+}

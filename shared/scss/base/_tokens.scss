@@ -1,0 +1,64 @@
+// FutureOne design system — established verbatim from Figma get_variable_defs
+// (file 6kXOncKTQPS1OAF7SkFY02, node 401:279 "Final Homepage V4").
+// The ONE shared token set. Later screens EXTEND this, never fork it.
+
+@use 'sass:math';
+
+// --- Colors (exact hex from Figma variables) ---
+$color-white:        #ffffff; // Colors/White, color/white/solid
+$color-charcoal:     #21272a; // Colors/Charcol
+$color-grey-95:      #f8f4ec; // color/grey/95
+$color-hotorange:    #db3706; // Colors/hotorange (primary accent)
+$color-yellow-light: #ffd400; // Yellow-light
+$color-red-light:    #ff3333; // Red-light
+$color-green-light:  #48ff48; // Green-light
+$color-blue-light:   #3bccff; // Blue-light
+
+// Semantic aliases
+$color-bg:      $color-charcoal;
+$color-surface: #2b3236; // charcoal, lifted (observed card fill; refined per section)
+$color-text:    $color-white;
+$color-accent:  $color-hotorange;
+
+// --- Spacing scale (Figma number variables → rem @16) ---
+$space-0:  0;
+$space-1:  math.div(4, 16) * 1rem;   // 4
+$space-3:  math.div(12, 16) * 1rem;  // 12
+$space-4:  1rem;                     // 16
+$space-6:  math.div(24, 16) * 1rem;  // 24 (observed section rhythm)
+$space-8:  2rem;                     // 32 (card padding)
+$space-12: 3rem;                     // 48
+$space-20: math.div(80, 16) * 1rem;  // 80 (section side padding)
+
+// --- Layout ---
+$page-pad:       $space-20;             // 80px gutters (sections use x=80)
+$content-width:  math.div(1280, 16) * 1rem; // 1280px content within the 1440 frame
+$content-max:    math.div(1320, 16) * 1rem; // width/1320 token
+$frame-width:    1440;                  // canonical design width (px, for reference)
+
+// --- Font families ---
+// Druk Trial is licensed (Commercial Type) and unavailable — SUBSTITUTED with
+// Archivo Black (closest free heavy grotesque). See report.md. Swap the first
+// family here to the real Druk once a woff2 is in shared/fonts/.
+$font-display: 'Archivo Black', 'Druk Trial', 'Arial Black', sans-serif;
+$font-body:    'Montserrat', system-ui, sans-serif;
+$font-mono:    'Fira Mono', ui-monospace, monospace;
+
+// --- Weights ---
+$fw-regular: 400; // Weights/Regular
+$fw-medium:  500; // Weights/Medium
+$fw-bold:    700; // Weights/Bold
+
+// --- Radii / motion / z-index ---
+$radius-sm: math.div(8, 16) * 1rem;
+$radius-md: math.div(16, 16) * 1rem;
+$radius-lg: math.div(24, 16) * 1rem;
+
+$ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out:    cubic-bezier(0, 0, 0.2, 1);
+$dur-fast:    180ms;
+$dur-base:    320ms;
+$dur-slow:    600ms;
+
+$z-nav: 100;
+$z-overlay: 200;

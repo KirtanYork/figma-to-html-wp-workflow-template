@@ -1,0 +1,39 @@
+// Card — reusable. Default = collapsed (icon + title); --wide = expanded
+// (gradient bg, blue top rule, body + big index label). Used in "Who it's for".
+@use '../base/tokens' as t;
+@use '../base/typography' as type;
+@use '../utilities/mixins' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: rem(24);
+  padding: rem(32);
+  background: t.$color-charcoal;
+  overflow: hidden;
+  border-top: 1px solid rgba(t.$color-white, 0.1);
+  @include respond-to('lg') { border-top: 0; border-left: 1px solid rgba(t.$color-white, 0.1); }
+
+  &__icon { width: rem(94); height: rem(49); object-fit: contain; }
+  &__text { display: flex; flex-direction: column; gap: rem(8); }
+  &__title { @include type.h3; color: t.$color-white; }
+  &__body { @include type.body-2; color: rgba(t.$color-white, 0.6); }
+  &__index {
+    margin-top: auto;
+    font-family: t.$font-display;
+    font-weight: t.$fw-medium;
+    @include fluid('font-size', 30, 44);
+    line-height: 1.1;
+    letter-spacing: rem(6);
+    text-transform: uppercase;
+    color: rgba(t.$color-white, 0.2);
+    white-space: nowrap;
+  }
+
+  &--wide {
+    gap: rem(48);
+    border-top: 3px solid #a9d6f4;
+    background: linear-gradient(125deg, rgba(169, 214, 244, 0.1) 0%, rgba(243, 197, 223, 0.1) 97%);
+    @include respond-to('lg') { border-left: 0; border-top: 3px solid #a9d6f4; }
+  }
+}

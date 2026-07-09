@@ -17,13 +17,24 @@ const out = join(dir, 'index.html');
 
 if (!existsSync(src)) writeFileSync(src, readFileSync(out, 'utf8'));
 
-const html = readFileSync(src, 'utf8').replace(
+let html = readFileSync(src, 'utf8').replace(
   /^([ \t]*)<!-- @include (.+?) -->$/gm,
   (m, indent, path) => {
     const file = join(dir, path.trim());
     if (!existsSync(file)) return `${indent}<!-- MISSING: ${path} -->`;
     const body = readFileSync(file, 'utf8').trim().split('\n').map((l) => indent + l).join('\n');
     return body;
+  }
+);
+
+// Inline a compiled CSS file to eliminate the render-blocking stylesheet request
+// (keeps the file on disk for the WordPress stage). Requires build.mjs to have run.
+html = html.replace(
+  /^([ \t]*)<!-- @inline-css (.+?) -->$/gm,
+  (m, indent, path) => {
+    const file = join(dir, path.trim());
+    if (!existsSync(file)) return `${indent}<!-- MISSING CSS: ${path} -->`;
+    return `${indent}<style>${readFileSync(file, 'utf8').trim()}</style>`;
   }
 );
 writeFileSync(out, html);

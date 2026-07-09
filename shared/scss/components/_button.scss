@@ -1,0 +1,36 @@
+// CTA button — reused across nav, hero, and every section.
+// Primary (hotorange) / ghost (transparent); --sm for the nav.
+@use '../base/tokens' as t;
+@use '../base/typography' as type;
+@use '../utilities/mixins' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: rem(4);
+  height: rem(48);
+  padding: rem(12) rem(20);
+  @include type.caption-1;      // Fira Mono 12/14 uppercase
+  color: t.$color-white;
+  white-space: nowrap;          // never wrap a label (learned rule 3)
+  transition: background-color t.$dur-fast t.$ease-out,
+              filter t.$dur-fast t.$ease-out,
+              transform t.$dur-fast t.$ease-out;
+
+  &--primary { background: t.$color-hotorange; }
+  &--primary:hover { filter: brightness(1.1); }
+
+  &--ghost { padding-inline: rem(16); background: transparent; box-shadow: inset 0 0 0 1px rgba(t.$color-white, 0.25); }
+  &--ghost:hover { background: rgba(t.$color-white, 0.1); }
+
+  &--sm { height: rem(38); padding-inline: rem(16); }
+
+  // dark outline for use on light backgrounds
+  &--ghost-dark { padding-inline: rem(16); background: transparent; color: t.$color-charcoal; box-shadow: inset 0 0 0 1px rgba(t.$color-charcoal, 0.4); }
+  &--ghost-dark:hover { background: rgba(t.$color-charcoal, 0.06); }
+
+  &:active { transform: translateY(1px); }
+
+  &__icon { width: rem(16); height: rem(16); }
+}

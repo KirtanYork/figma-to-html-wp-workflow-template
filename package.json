@@ -1,11 +1,13 @@
 {
   "name": "figma-to-html-project",
-  "version": "2.0.0",
-  "description": "Template: Figma frames to pixel-perfect static HTML/CSS/JS via Claude Code agentic workflow with model routing and a numeric verify gate — plus a second-stage HTML-to-WordPress (ACF Flexible Content) conversion workflow.",
+  "version": "3.0.0",
+  "description": "Template: Figma frames to production-grade, responsive HTML/SCSS/JS via Claude Code agentic workflow — MCP-primary extraction, single-context coherent build with component reuse, and a multi-metric verify gate (SCSS compile + relaxed pixel-diff + responsive overflow + Lighthouse ≥90). Plus a second-stage HTML-to-WordPress (ACF Flexible Content) conversion workflow.",
   "private": true,
   "type": "commonjs",
   "scripts": {
     "serve": "python3 -m http.server 8077 --directory",
+    "build:css": "node scripts/build.mjs",
+    "optimize:assets": "node scripts/optimize-assets.mjs",
     "verify": "node scripts/verify.mjs",
     "spec": "node scripts/spec.mjs",
     "assemble": "node scripts/assemble.mjs",
@@ -15,8 +17,13 @@
     "postinstall": "playwright install chromium"
   },
   "dependencies": {
+    "chrome-launcher": "^1.1.2",
+    "lighthouse": "^12.2.1",
     "pixelmatch": "^7.2.0",
     "playwright": "^1.60.0",
-    "pngjs": "^7.0.0"
+    "pngjs": "^7.0.0",
+    "sass": "^1.80.0",
+    "sharp": "^0.33.5",
+    "svgo": "^3.3.2"
   }
 }

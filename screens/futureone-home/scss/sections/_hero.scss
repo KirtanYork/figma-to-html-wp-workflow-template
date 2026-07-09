@@ -1,0 +1,63 @@
+// Hero — full-bleed lacrosse photo, dark overlay for legibility, title + aside.
+@use 'shared/scss/base/tokens' as t;
+@use 'shared/scss/base/typography' as type;
+@use 'shared/scss/utilities/mixins' as *;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: t.$color-white;
+
+  &__bg { position: absolute; inset: 0; z-index: -2; }
+  &__bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+  &__overlay {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(60rem 40rem at 88% -10%, rgba(t.$color-hotorange, 0.35), transparent 60%),
+      radial-gradient(45rem 45rem at -10% 80%, rgba(t.$color-hotorange, 0.18), transparent 60%),
+      linear-gradient(90deg, rgba(t.$color-charcoal, 0.9) 0%, rgba(t.$color-charcoal, 0.55) 42%, rgba(t.$color-charcoal, 0) 78%),
+      linear-gradient(0deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25));
+  }
+
+  &__inner {
+    display: flex;
+    align-items: flex-end;
+    min-height: rem(640);
+    padding-block: rem(120) rem(64);
+    @include respond-to('lg') { min-height: rem(786); padding-block: rem(80) rem(149); }
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: rem(32);
+    width: 100%;
+    @include respond-to('lg') { flex-direction: row; align-items: flex-end; gap: rem(42); }
+  }
+
+  &__title {
+    @include type.h1;
+    // Archivo Black is wider than the design's Druk — size down slightly so the
+    // two intended lines hold (flagged in report.md). Druk would sit at 100px.
+    @include fluid('font-size', 40, 84);
+    text-transform: uppercase;
+    max-width: 100%;
+    @include respond-to('lg') { flex: 1.7 1 0; min-width: 0; }
+    @include respond-to('xxl') { flex: 0 0 rem(820); }
+    .text-accent { color: t.$color-hotorange; }
+  }
+  &__title-line { display: block; }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: rem(24);
+    @include respond-to('lg') { flex: 1 0 0; min-width: 0; padding-bottom: rem(19); }
+  }
+
+  &__body { @include type.body-2; color: rgba(t.$color-white, 0.8); max-width: rem(560); }
+
+  &__cta { display: flex; flex-wrap: wrap; gap: rem(12); }
+}

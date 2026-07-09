@@ -1,0 +1,50 @@
+// Design-agnostic responsive + fluid helpers, shared across ALL screens.
+// These are boilerplate — no design values — so every screen reuses them
+// instead of re-authoring the same media-query/clamp machinery.
+//
+//   @use 'shared/scss/utilities/mixins' as *;
+//   .hero__title { @include fluid('font-size', 32, 64); @include respond-to('lg') { ... } }
+
+@use 'sass:map';
+@use 'sass:math';
+
+// The 9 breakpoints the verify gate checks. Override with `with ($breakpoints: (...))`
+// on @use if a design genuinely needs different ones.
+$breakpoints: (
+  'xs': 375px,  'sm': 576px,  'md': 768px,
+  'lg': 1024px, 'xl': 1200px, 'xxl': 1440px,
+  'fhd': 1920px, 'qhd': 2560px, 'uhd': 3840px,
+) !default;
+
+// Mobile-first media query keyed off the breakpoint map.
+@mixin respond-to($name) {
+  $bp: map.get($breakpoints, $name);
+  @if $bp == null {
+    @error "respond-to: unknown breakpoint '#{$name}'. Known: #{map.keys($breakpoints)}";
+  }
+  @media (min-width: $bp) { @content; }
+}
+
+// px (unitless number) -> rem at a 16px base. Pass unitless numbers, e.g. rem(24).
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// Fluid value that scales linearly between two viewport widths, output as
+// clamp(min, preferred, max) in rem+vw. Pass unitless px numbers.
+//   @include fluid('padding-block', 40, 120);          // 375 -> 1440 by default
+//   @include fluid('font-size', 18, 24, $from: 768, $to: 1920);
+@mixin fluid($prop, $min-px, $max-px, $from: 375, $to: 1440) {
+  $slope: math.div($max-px - $min-px, $to - $from);
+  $intercept-px: $min-px - $slope * $from;
+  #{$prop}: clamp(#{rem($min-px)}, #{rem($intercept-px)} + #{$slope * 100}vw, #{rem($max-px)});
+}
+
+// Common flex/grid shorthands.
+@mixin flex($dir: row, $justify: flex-start, $align: stretch, $gap: 0) {
+  display: flex;
+  flex-direction: $dir;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 { gap: $gap; }
+}

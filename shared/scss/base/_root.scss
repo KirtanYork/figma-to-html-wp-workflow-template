@@ -1,0 +1,24 @@
+// Root element defaults + large-screen "fill the screen" scaling.
+// Because everything is authored in rem, bumping the root font-size scales the
+// whole layout proportionally on big displays (the project's 4K default).
+@use 'tokens' as t;
+@use 'typography' as type;
+
+:root { font-size: 100%; } // 16px baseline = the 1440 design width
+@media (min-width: 1920px) { :root { font-size: 112.5%; } } // 18px
+@media (min-width: 2560px) { :root { font-size: 137.5%; } } // 22px
+@media (min-width: 3840px) { :root { font-size: 187.5%; } } // 30px
+
+body {
+  background: t.$color-bg;
+  color: t.$color-text;
+  @include type.body-2;
+}
+
+// Reveal-on-scroll utility. Hidden state is gated behind `.js` (set by an inline
+// script) so no-JS users see the FINAL state; reduced-motion also forces final.
+.text-accent { color: t.$color-hotorange; }
+
+.js .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity t.$dur-slow t.$ease-out, transform t.$dur-slow t.$ease-out; }
+.js .reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }

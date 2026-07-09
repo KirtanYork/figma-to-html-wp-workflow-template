@@ -1,0 +1,61 @@
+{
+  "$comment": "Cross-screen component registry. The plan phase reads this BEFORE building anything so identical components are reused, not re-authored. Maintained via scripts/registry.mjs (add / add-variant / use / list). tokensEstablishedBy records which screen first defined shared/scss/base/_tokens.scss.",
+  "tokensEstablishedBy": "futureone-home",
+  "components": {
+    "button": {
+      "class": "btn",
+      "source": "shared/scss/components/_button.scss",
+      "description": "CTA button: primary (hotorange) / ghost, Fira Mono uppercase label",
+      "variants": [
+        "btn--ghost",
+        "btn--sm",
+        "ghost-dark"
+      ],
+      "usedBy": [
+        "futureone-home"
+      ]
+    },
+    "eyebrow": {
+      "class": "eyebrow",
+      "source": "shared/scss/components/_eyebrow.scss",
+      "description": "Bracketed Fira Mono caption label, e.g. [ The Problem ]",
+      "variants": [
+        "eyebrow--dark"
+      ],
+      "usedBy": [
+        "futureone-home"
+      ]
+    },
+    "card": {
+      "class": "card",
+      "source": "shared/scss/components/_card.scss",
+      "description": "Content card: default collapsed (icon+title), --wide expanded (gradient, body, index)",
+      "variants": [
+        "card--wide"
+      ],
+      "usedBy": [
+        "futureone-home"
+      ]
+    },
+    "cat-row": {
+      "class": "cat-row",
+      "source": "shared/scss/components/_cat-row.scss",
+      "description": "Fira Mono numbered label, accent number via .text-accent",
+      "variants": [],
+      "usedBy": [
+        "futureone-home"
+      ]
+    },
+    "feature-card": {
+      "class": "feature-card",
+      "source": "shared/scss/components/_feature-card.scss",
+      "description": "Feature list card: cat-row + title + body; --highlight gradient+pink rule",
+      "variants": [
+        "feature-card--highlight"
+      ],
+      "usedBy": [
+        "futureone-home"
+      ]
+    }
+  }
+}

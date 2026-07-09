@@ -1,0 +1,8 @@
+// Vertical rhythm for full-bleed sections — reused site-wide.
+@use '../utilities/mixins' as *;
+
+.section {
+  padding-block: rem(72);
+  @include respond-to('md') { padding-block: rem(96); }
+  @include respond-to('lg') { padding-block: rem(120); }
+}

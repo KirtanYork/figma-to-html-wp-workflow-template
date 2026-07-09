@@ -1,0 +1,13 @@
+// Centered content container — matches the 1440 frame with 80px gutters,
+// gutters shrink on smaller screens so content never crushes / overflows.
+@use '../base/tokens' as t;
+@use '../utilities/mixins' as *;
+
+.container {
+  width: 100%;
+  max-width: 90rem;            // 1440px frame
+  margin-inline: auto;
+  padding-inline: 1.5rem;       // 24px mobile
+  @include respond-to('md') { padding-inline: 2.5rem; }   // 40px tablet
+  @include respond-to('lg') { padding-inline: t.$page-pad; } // 80px desktop
+}

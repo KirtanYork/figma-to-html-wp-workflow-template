@@ -1,0 +1,87 @@
+// Site header — translucent nav floating over the hero. Chrome (reused site-wide).
+@use 'shared/scss/base/tokens' as t;
+@use 'shared/scss/base/typography' as type;
+@use 'shared/scss/utilities/mixins' as *;
+
+.site-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: t.$z-nav;
+  padding-top: rem(24);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(16);
+  height: rem(58);
+  padding-inline: rem(30);
+  background: rgba(t.$color-white, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  &__logo {
+    font-family: t.$font-display;
+    font-size: rem(18);
+    letter-spacing: 0.02em;
+    color: t.$color-white;
+    text-transform: uppercase;
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: rem(24);
+  }
+
+  &__link {
+    @include type.h4;              // Montserrat medium 14/20
+    color: t.$color-white;
+    transition: opacity t.$dur-fast t.$ease-out;
+    &:hover { opacity: 0.7; }
+  }
+
+  &__actions { display: flex; align-items: center; gap: rem(12); }
+
+  // Hamburger — hidden on desktop
+  &__toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: rem(5);
+    width: rem(40);
+    height: rem(40);
+    span { display: block; width: rem(22); height: 2px; background: t.$color-white; transition: transform t.$dur-fast t.$ease-out, opacity t.$dur-fast t.$ease-out; }
+  }
+}
+
+// --- Mobile: links collapse into a drawer under the bar ---
+@media (max-width: 1023.98px) {
+  .nav__links {
+    position: absolute;
+    inset: calc(100% + #{rem(8)}) 0 auto 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: rem(4);
+    padding: rem(16) rem(30);
+    background: t.$color-charcoal;
+    box-shadow: 0 rem(12) rem(24) rgba(0,0,0,0.4);
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform t.$dur-fast t.$ease-out, opacity t.$dur-fast t.$ease-out;
+  }
+  .nav.is-open .nav__links { transform: scaleY(1); opacity: 1; pointer-events: auto; }
+  .nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav.is-open .nav__toggle span:nth-child(2) { opacity: 0; }
+  .nav.is-open .nav__toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+@include respond-to('lg') {
+  .nav__toggle { display: none; }
+}
+// Hide the ghost "Login" on the smallest screens to save room
+@media (max-width: 575.98px) {
+  .nav__actions .btn--ghost { display: none; }
+}

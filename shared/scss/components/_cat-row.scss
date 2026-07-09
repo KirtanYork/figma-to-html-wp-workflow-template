@@ -1,0 +1,12 @@
+// Category row — Fira Mono numbered label, e.g. "01 / Registration".
+// Accent the number with a nested <span class="text-accent">.
+@use '../base/tokens' as t;
+@use '../base/typography' as type;
+
+.cat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  @include type.caption-1;      // Fira Mono 12/14 uppercase
+  color: t.$color-white;
+}

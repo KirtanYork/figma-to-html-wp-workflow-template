@@ -1,0 +1,44 @@
+// PLATFORM section — light bg, text left, product device mockup right.
+@use 'shared/scss/base/tokens' as t;
+@use 'shared/scss/base/typography' as type;
+@use 'shared/scss/utilities/mixins' as *;
+
+.platform {
+  background: t.$color-white;
+  color: t.$color-charcoal;
+  overflow: hidden;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: rem(40);
+    @include respond-to('lg') { flex-direction: row; align-items: center; gap: rem(24); }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: rem(24);
+    @include respond-to('lg') { width: rem(547); flex-shrink: 0; }
+  }
+
+  &__title {
+    @include type.h2;
+    text-transform: uppercase;
+    color: t.$color-charcoal;
+    .muted { color: rgba(t.$color-charcoal, 0.6); }
+  }
+
+  &__body {
+    @include type.body-2;
+    color: rgba(t.$color-charcoal, 0.6);
+    max-width: rem(462);
+  }
+
+  &__cta { align-self: flex-start; }
+
+  &__media {
+    @include respond-to('lg') { flex: 1; min-width: 0; }
+    img { width: 100%; height: auto; }
+  }
+}
