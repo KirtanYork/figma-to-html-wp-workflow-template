@@ -62,15 +62,49 @@ async function api(path, attempt = 0) {
   return res.json();
 }
 
+/** Walk a Figma node tree collecting dev-mode annotations keyed by node name. */
+function collectNodeAnnotations(node, out = {}, path = '') {
+  if (!node || typeof node !== 'object') return out;
+  const notes = [];
+  if (Array.isArray(node.annotations)) {
+    for (const a of node.annotations) {
+      const label = a.label || a.labelMarkdown || '';
+      const props = (a.properties || []).map((p) => p.type).join(', ');
+      if (label || props) notes.push([label, props].filter(Boolean).join(' — '));
+    }
+  }
+  if (node.devStatus?.type && node.devStatus.type !== 'NONE') notes.push(`devStatus: ${node.devStatus.type}`);
+  if (notes.length) out[node.name || node.id] = notes;
+  for (const c of node.children || []) collectNodeAnnotations(c, out, path);
+  return out;
+}
+
+/** Fetch file comments (public REST) and merge into an annotations map. */
+async function fetchComments(fileKey) {
+  try {
+    const res = await api(`/v1/files/${fileKey}/comments`);
+    const map = {};
+    for (const c of res.comments || []) {
+      const key = c.client_meta?.node_id || 'file';
+      (map[key] ||= []).push(c.message);
+    }
+    return map;
+  } catch (e) {
+    console.error(`  comments skipped: ${e.message}`);
+    return {};
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const outIdx = args.indexOf('--out');
   if (outIdx === -1) {
-    console.error('Usage: figma-fetch.mjs <figma-url|fileKey> [nodeId] --out <dir>');
+    console.error('Usage: figma-fetch.mjs <figma-url|fileKey> [nodeId] --out <dir> [--annotations-only]');
     process.exit(1);
   }
+  const ANNOTATIONS_ONLY = args.includes('--annotations-only');
   const outDir = join(ROOT, args[outIdx + 1]);
-  const positional = args.filter((a, i) => i !== outIdx && i !== outIdx + 1);
+  const positional = args.filter((a, i) => i !== outIdx && i !== outIdx + 1 && a !== '--annotations-only');
 
   let fileKey, nodeId;
   const parsed = parseFigmaUrl(positional[0]);
@@ -87,6 +121,25 @@ async function main() {
   }
 
   mkdirSync(outDir, { recursive: true });
+  const specDir = join(outDir, 'spec');
+  mkdirSync(specDir, { recursive: true });
+
+  // --annotations-only: just pull dev annotations + comments and exit (used as the
+  // MCP annotation fallback by the figma-extractor agent).
+  if (ANNOTATIONS_ONLY) {
+    let nodeNotes = {};
+    const designPath = join(outDir, 'design.json');
+    if (existsSync(designPath)) {
+      const design = JSON.parse(readFileSync(designPath, 'utf8'));
+      collectNodeAnnotations(design.nodes?.[nodeId]?.document, nodeNotes);
+    }
+    const comments = await fetchComments(fileKey);
+    const merged = { ...nodeNotes };
+    for (const [k, v] of Object.entries(comments)) merged[k] = [...(merged[k] || []), ...v];
+    writeFileSync(join(specDir, 'annotations.json'), JSON.stringify(merged, null, 2));
+    console.log(`  spec/annotations.json written (${Object.keys(merged).length} annotated node(s))`);
+    return;
+  }
 
   console.log(`Fetching node ${nodeId} from file ${fileKey}...`);
   const design = await api(
@@ -116,6 +169,18 @@ async function main() {
     } else {
       console.error(`  variables skipped: ${e.message}`);
     }
+  }
+
+  // Dev annotations + comments → spec/annotations.json (honored during the build).
+  try {
+    const nodeNotes = collectNodeAnnotations(doc, {});
+    const comments = await fetchComments(fileKey);
+    const merged = { ...nodeNotes };
+    for (const [k, v] of Object.entries(comments)) merged[k] = [...(merged[k] || []), ...v];
+    writeFileSync(join(specDir, 'annotations.json'), JSON.stringify(merged, null, 2));
+    console.log(`  spec/annotations.json written (${Object.keys(merged).length} annotated node(s))`);
+  } catch (e) {
+    console.error(`  annotations skipped: ${e.message}`);
   }
 
   writeFileSync(

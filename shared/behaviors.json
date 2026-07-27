@@ -1,0 +1,56 @@
+{
+  "$comment": "Registry of the CENTRALIZED JS behaviors in shared/js/behaviors.js. Read this BEFORE authoring any interactive component (slider/accordion/tabs/etc.) or any JS. Every behavior is opt-in via a `data-behavior` attribute; behaviors.js auto-inits them. NEVER re-author these in a per-screen js/main.js — add the markup + data attribute and write only the CSS transitions. A per-screen js/main.js should exist ONLY for genuinely one-off logic and, if present, must import/rely on window.FT (it is NOT a place to reimplement a shared behavior).",
+  "include": "<script src=\"../../shared/js/behaviors.js\" defer></script>",
+  "reinit": "window.FT.init(rootEl)  // after injecting markup",
+  "behaviors": {
+    "reveal": {
+      "trigger": "data-behavior=\"reveal\" (or legacy class .reveal)",
+      "markup": "any element; add data-reveal-stagger to a parent to stagger its [data-reveal]/.reveal__item children",
+      "states": ".is-in added when in view (once)",
+      "css": ".reveal{opacity:0;transform:translateY(1.5rem);transition:opacity .6s,transform .6s} .reveal.is-in{opacity:1;transform:none}",
+      "a11y": "reduced-motion → .is-in applied immediately (final state); required for the verify gate",
+      "usedBy": []
+    },
+    "nav": {
+      "trigger": "data-behavior=\"nav\" (or legacy .nav)",
+      "markup": "<nav> containing a [data-nav-toggle] button (legacy .nav__toggle)",
+      "states": ".is-open on nav; aria-expanded on toggle; html.is-nav-open for scroll-lock; Esc + link-click close",
+      "css": "drawer transform/opacity transition; html.is-nav-open{overflow:hidden}",
+      "usedBy": []
+    },
+    "counter": {
+      "trigger": "data-behavior=\"counter\"",
+      "markup": "<span data-behavior=\"counter\" data-to=\"1200\" data-prefix=\"$\" data-suffix=\"+\" data-dur=\"1600\">0</span>",
+      "states": "counts up once on scroll-in; reduced-motion → jumps to final value",
+      "usedBy": []
+    },
+    "accordion": {
+      "trigger": "data-behavior=\"accordion\" (add data-accordion-single to allow only one open)",
+      "markup": ".accordion__item > (.accordion__trigger[button] + .accordion__panel); aria-controls/aria-expanded wired automatically",
+      "states": ".is-open on item; aria-expanded on trigger",
+      "css": "animate .accordion__panel height with the grid-rows 0fr→1fr trick (.accordion__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s} .is-open .accordion__panel{grid-template-rows:1fr}) — wrap panel content in an overflow:hidden child",
+      "usedBy": []
+    },
+    "tabs": {
+      "trigger": "data-behavior=\"tabs\"",
+      "markup": "[role=tablist] with [role=tab] buttons (or .tabs__list/.tabs__tab) + [role=tabpanel] panels (or .tabs__panel); panels toggled via hidden + .is-active",
+      "states": "aria-selected + .is-active on active tab/panel; arrow/Home/End keyboard nav + roving tabindex",
+      "css": "style .tabs__tab.is-active + .tabs__panel.is-active; fade panels with opacity if desired",
+      "usedBy": []
+    },
+    "slider": {
+      "trigger": "data-behavior=\"slider\" (data-slider-loop, data-slider-autoplay=\"5000\")",
+      "markup": ".slider__track > .slider__slide*; optional [data-slider-prev]/[data-slider-next] buttons and [data-slider-dots] container (dots generated)",
+      "states": "translateX(-idx*100%) on track; .is-active on current slide/dot; drag + swipe + keyboard buttons; autoplay pauses on hover/focus, off under reduced-motion",
+      "css": ".slider{overflow:hidden} .slider__track{display:flex;transition:transform .5s ease} .slider__slide{flex:0 0 100%}",
+      "usedBy": []
+    },
+    "modal": {
+      "trigger": "data-behavior=\"modal\" on the dialog; data-modal-open=\"<id>\" on the opener; data-modal-close on closers",
+      "markup": "<div class=\"modal\" id=\"x\" data-behavior=\"modal\" hidden>…</div>",
+      "states": ".is-open + hidden toggled; Esc + backdrop close; focus returns to opener; html.is-modal-open for scroll-lock",
+      "css": "backdrop + panel opacity/transform transition",
+      "usedBy": []
+    }
+  }
+}

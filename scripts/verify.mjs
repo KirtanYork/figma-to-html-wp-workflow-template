@@ -15,19 +15,29 @@
  *                     at all 9 breakpoints (375→3840).
  *   4. CLEAN          no console errors, page errors, 404s, or failed requests
  *                     at any breakpoint.
- *   5. LIGHTHOUSE     Performance / Accessibility / Best-Practices / SEO each ≥90
- *                     (desktop preset). Slow — skip with --skip-lighthouse during
- *                     the inner loop, but the FINAL pass must include it.
+ *   5. INTERACTIVE    components that imply behavior (slider/accordion/tabs/…) are
+ *                     wired via shared/js/behaviors.js and actually change state
+ *                     when exercised — a "shipped static" component FAILS.
+ *   6. LIGHTHOUSE     Performance / Accessibility / Best-Practices / SEO each ≥90
+ *                     on BOTH desktop AND mobile presets. Slow — skip with
+ *                     --skip-lighthouse during the inner loop, but the FINAL pass
+ *                     must include it (mobile is the harder target).
  *
  * A screen is DONE when this exits 0 with lighthouse included. The gate decides,
  * not visual judgment.
  *
+ * The dev server is served from the REPO ROOT (so pages can reference the shared
+ * layer at ../../shared/…), and --url points at the screen's index.html, e.g.
+ *   python3 -m http.server 8077   (run from repo root, in background)
+ *   node scripts/verify.mjs screens/<name> --url http://localhost:8077/screens/<name>/index.html
+ *
  * Usage:
- *   node scripts/verify.mjs screens/<name> [--url http://localhost:8077]
+ *   node scripts/verify.mjs screens/<name> [--url http://localhost:8077/screens/<name>/index.html]
  *        [--threshold 6] [--band 900] [--match 0.2]
- *        [--skip-lighthouse] [--skip-pixel]
- *        [--only scss|pixel|responsive|lighthouse]
- *        [--lh-min 90]
+ *        [--skip-lighthouse] [--skip-lighthouse-mobile] [--skip-pixel] [--skip-interactive]
+ *        [--only scss|pixel|responsive|interactive|lighthouse]
+ *        [--lh-min 90] [--lh-mobile-min 90]
+ *        [--section <name>]   # verify one section vs reference/sections/<name>.png
  *
  * Requires the screen served at --url (e.g. `python3 -m http.server 8077
  * --directory screens/<name>`, run in background). Screenshots + a lighthouse
@@ -63,11 +73,17 @@ const THRESHOLD = Number(flag('--threshold', '6'));
 const BAND = Number(flag('--band', '900'));
 const MATCH = Number(flag('--match', '0.2'));
 const LH_MIN = Number(flag('--lh-min', '90'));
+const LH_MOBILE_MIN = Number(flag('--lh-mobile-min', '90'));
 const ONLY = flag('--only', null);
+// --section <name>: verify one section in isolation (pixel vs reference/sections/<name>.png,
+// responsive + clean + interactive on the section preview URL). Skips full-page height drift.
+const SECTION = flag('--section', null);
 const SKIP_LH = has('--skip-lighthouse') || (ONLY && ONLY !== 'lighthouse');
+const SKIP_LH_MOBILE = has('--skip-lighthouse-mobile') || SKIP_LH;
 const SKIP_PIXEL = has('--skip-pixel') || (ONLY && ONLY !== 'pixel');
 const SKIP_SCSS = ONLY && ONLY !== 'scss';
 const SKIP_RESP = ONLY && ONLY !== 'responsive';
+const SKIP_INTERACTIVE = has('--skip-interactive') || (ONLY && ONLY !== 'interactive');
 
 const BREAKPOINTS = [375, 576, 768, 1024, 1200, 1440, 1920, 2560, 3840];
 
@@ -153,8 +169,69 @@ async function autoScroll(page) {
 /* ------------------------------------------------------------------ *
  * 2 + 3 + 4. Screenshot / pixel / responsive / clean  (one browser)
  * ------------------------------------------------------------------ */
-if (!SKIP_PIXEL || !SKIP_RESP) {
+if (!SKIP_PIXEL || !SKIP_RESP || !SKIP_INTERACTIVE) {
   const browser = await chromium.launch();
+
+  // --- interactive smoke check (sliders/accordions/tabs must be FUNCTIONAL, not static) ---
+  if (!SKIP_INTERACTIVE) {
+    const problems = [];
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    attachProblemListeners(page, 'interactive', problems);
+    await page.goto(URL_, { waitUntil: 'networkidle' });
+    // 1. static-but-should-be-interactive detector: any element whose class implies an
+    //    interactive component but which carries no data-behavior wiring is the "shipped
+    //    static" defect the team reported.
+    const scan = await page.evaluate(() => {
+      // Class-name tokens that imply a JS-driven interactive component.
+      const HINTS = ['slider', 'carousel', 'accordion', 'tabs', 'marquee', 'modal', 'faq'];
+      const isHinted = (el) => el.classList && [...el.classList].some((c) => HINTS.some((h) => c.toLowerCase().includes(h)));
+      const flagged = [];
+      for (const el of document.querySelectorAll('*')) {
+        if (!isHinted(el)) continue;
+        // only the OUTERMOST hinted element per region (skip BEM descendants like faq__title)
+        let anc = el.parentElement, nested = false;
+        while (anc) { if (isHinted(anc)) { nested = true; break; } anc = anc.parentElement; }
+        if (nested) continue;
+        // acceptable = wired via a behavior, or natively interactive (<details>/<summary> disclosure)
+        if (el.hasAttribute('data-behavior') || el.querySelector('[data-behavior]')) continue;
+        if (el.tagName === 'DETAILS' || el.querySelector('details')) continue;
+        flagged.push(`<${el.tagName.toLowerCase()} class="${el.className.toString().slice(0, 48)}">`);
+      }
+      return { hasFT: typeof window.FT === 'object', behaviors: [...document.querySelectorAll('[data-behavior]')].map((e) => e.getAttribute('data-behavior')), flagged: [...new Set(flagged)].slice(0, 10) };
+    });
+    // 2. exercise each wired component and assert its state actually changes.
+    const issues = await page.evaluate(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const out = [];
+      for (const acc of document.querySelectorAll('[data-behavior~="accordion"]')) {
+        const t = acc.querySelector('.accordion__trigger, button');
+        if (!t) { out.push('accordion: no .accordion__trigger'); continue; }
+        const b = t.getAttribute('aria-expanded'); t.click(); await sleep(60);
+        if (t.getAttribute('aria-expanded') === b) out.push('accordion: click did not toggle aria-expanded');
+      }
+      for (const tb of document.querySelectorAll('[data-behavior~="tabs"]')) {
+        const tabs = [...tb.querySelectorAll('[role="tab"], .tabs__tab')];
+        if (tabs.length < 2) continue;
+        tabs[1].click(); await sleep(60);
+        if (tabs[1].getAttribute('aria-selected') !== 'true') out.push('tabs: click did not activate the tab');
+      }
+      for (const sl of document.querySelectorAll('[data-behavior~="slider"]')) {
+        const track = sl.querySelector('.slider__track');
+        const next = sl.querySelector('[data-slider-next], .slider__next');
+        if (!track || !next) { out.push('slider: missing .slider__track or next control'); continue; }
+        const b = track.style.transform; next.click(); await sleep(60);
+        if (track.style.transform === b) out.push('slider: next control did not advance the track');
+      }
+      return out;
+    });
+    await page.close();
+    for (const p of problems) failures.push(p);
+    for (const f of scan.flagged) failures.push(`interactive: ${f} looks like an interactive component but has no data-behavior — implement it via shared/js/behaviors.js (see shared/behaviors.json), don't ship it static`);
+    for (const i of issues) failures.push(`interactive: ${i}`);
+    if (scan.behaviors.length && !scan.hasFT) failures.push('interactive: data-behavior elements present but shared/js/behaviors.js (window.FT) did not load — check the <script> include path');
+    console.log(`interactive: ${scan.behaviors.length} wired (${[...new Set(scan.behaviors)].join(', ') || 'none'}), ${scan.flagged.length} unwired flagged, ${issues.length} exercise issue(s)  ${scan.flagged.length + issues.length === 0 ? 'PASS' : 'FAIL'}`);
+    report.checks.interactive = { wired: scan.behaviors, flaggedStatic: scan.flagged, exerciseIssues: issues };
+  }
 
   // --- responsive + clean across breakpoints ---
   if (!SKIP_RESP) {
@@ -192,10 +269,12 @@ if (!SKIP_PIXEL || !SKIP_RESP) {
 
   // --- pixel diff at design width ---
   if (!SKIP_PIXEL) {
-    const refPath = ['reference/reference@2x.png', 'reference/reference.png', 'reference/desktop@2x.png', 'reference/desktop.png']
-      .map((r) => join(dir, r)).find(existsSync);
+    const refCandidates = SECTION
+      ? [`reference/sections/${SECTION}.png`, `reference/sections/${SECTION}@2x.png`]
+      : ['reference/reference@2x.png', 'reference/reference.png', 'reference/desktop@2x.png', 'reference/desktop.png'];
+    const refPath = refCandidates.map((r) => join(dir, r)).find(existsSync);
     if (!refPath) {
-      warnings.push('pixel: no reference render found in reference/ — skipping pixel check (structural sanity only). Export one via download_assets / figma-assets.mjs.');
+      warnings.push(`pixel: no reference render found (${refCandidates.join(', ')}) — skipping pixel check (structural sanity only). Export one via download_assets / figma-assets.mjs.`);
       report.checks.pixel = 'skipped-no-reference';
     } else {
       const problems = [];
@@ -210,11 +289,14 @@ if (!SKIP_PIXEL || !SKIP_RESP) {
       await page.close();
       for (const p of problems) failures.push(p);
 
-      // height tolerance: fluid/rem shift the total slightly — allow ±2% or ±24px
-      const hTol = Math.max(24, Math.round(FRAME_H * 0.02));
-      const dh = height - FRAME_H;
-      console.log(`page height: ${height}px (design ${FRAME_H}px, drift ${dh >= 0 ? '+' : ''}${dh}px, tol ±${hTol})`);
-      if (Math.abs(dh) > hTol) failures.push(`page height drifts ${dh}px from design (tol ±${hTol}px) — find the section adding/removing space`);
+      // height tolerance: fluid/rem shift the total slightly — allow ±2% or ±24px.
+      // Skipped in single-section mode (FRAME_H is the whole frame, not the section).
+      if (!SECTION) {
+        const hTol = Math.max(24, Math.round(FRAME_H * 0.02));
+        const dh = height - FRAME_H;
+        console.log(`page height: ${height}px (design ${FRAME_H}px, drift ${dh >= 0 ? '+' : ''}${dh}px, tol ±${hTol})`);
+        if (Math.abs(dh) > hTol) failures.push(`page height drifts ${dh}px from design (tol ±${hTol}px) — find the section adding/removing space`);
+      }
 
       const scaleToWidth = (src, targetW) => {
         if (targetW >= src.width) return src;
@@ -277,45 +359,57 @@ if (!SKIP_PIXEL || !SKIP_RESP) {
  * 5. LIGHTHOUSE  (desktop preset, all 4 categories ≥ LH_MIN)
  * ------------------------------------------------------------------ */
 if (!SKIP_LH) {
-  console.log('lighthouse: launching (this takes ~20-40s)...');
-  try {
-    const { default: lighthouse } = await import('lighthouse');
-    const chromeLauncher = await import('chrome-launcher');
-    const chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new', '--no-sandbox'] });
-    const runnerResult = await lighthouse(URL_, {
-      port: chrome.port,
-      output: 'json',
-      logLevel: 'error',
-      formFactor: 'desktop',
-      screenEmulation: { mobile: false, width: 1440, height: 900, deviceScaleFactor: 1, disabled: false },
-      throttlingMethod: 'simulate',
-      onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
-    });
-    await chrome.kill();
-    const cats = runnerResult.lhr.categories;
-    const scores = {};
-    const lhFails = [];
-    for (const key of ['performance', 'accessibility', 'best-practices', 'seo']) {
-      const s = Math.round((cats[key]?.score ?? 0) * 100);
-      scores[key] = s;
-      const mark = s >= LH_MIN ? 'PASS' : 'FAIL';
-      console.log(`lighthouse ${key.padEnd(16)} ${String(s).padStart(3)}  ${mark}`);
-      if (s < LH_MIN) lhFails.push({ key, score: s });
+  const { default: lighthouse } = await import('lighthouse');
+  const chromeLauncher = await import('chrome-launcher');
+
+  // Desktop and mobile are separate audits with separate throttling. Mobile is the
+  // harder target (4x CPU + slow-4G) and the one the team saw stuck ~70 — it is a
+  // first-class gate here, not an afterthought.
+  const FORM_FACTORS = [
+    { name: 'desktop', min: LH_MIN, cfg: { formFactor: 'desktop', screenEmulation: { mobile: false, width: 1440, height: 900, deviceScaleFactor: 1, disabled: false } } },
+  ];
+  if (!SKIP_LH_MOBILE) FORM_FACTORS.push(
+    { name: 'mobile', min: LH_MOBILE_MIN, cfg: { formFactor: 'mobile', screenEmulation: { mobile: true, width: 412, height: 823, deviceScaleFactor: 1.75, disabled: false } } }
+  );
+
+  report.checks.lighthouse = {};
+  for (const ff of FORM_FACTORS) {
+    console.log(`lighthouse (${ff.name}): launching (this takes ~20-40s)...`);
+    try {
+      const chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new', '--no-sandbox'] });
+      const runnerResult = await lighthouse(URL_, {
+        port: chrome.port,
+        output: 'json',
+        logLevel: 'error',
+        throttlingMethod: 'simulate',
+        onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
+        ...ff.cfg,
+      });
+      await chrome.kill();
+      const cats = runnerResult.lhr.categories;
+      const scores = {};
+      const lhFails = [];
+      for (const key of ['performance', 'accessibility', 'best-practices', 'seo']) {
+        const s = Math.round((cats[key]?.score ?? 0) * 100);
+        scores[key] = s;
+        const mark = s >= ff.min ? 'PASS' : 'FAIL';
+        console.log(`lighthouse ${ff.name.padEnd(7)} ${key.padEnd(16)} ${String(s).padStart(3)}  ${mark}`);
+        if (s < ff.min) lhFails.push({ key, score: s });
+      }
+      writeFileSync(join(outDir, `lighthouse-${ff.name}.json`), JSON.stringify(runnerResult.lhr, null, 2));
+      report.checks.lighthouse[ff.name] = scores;
+      for (const f of lhFails) {
+        const audits = runnerResult.lhr.categories[f.key].auditRefs
+          .map((r) => runnerResult.lhr.audits[r.id])
+          .filter((a) => a && a.score !== null && a.score < 0.9 && a.scoreDisplayMode !== 'informative')
+          .sort((a, b) => (a.score ?? 1) - (b.score ?? 1))
+          .slice(0, 4)
+          .map((a) => `${a.title}${a.displayValue ? ` (${a.displayValue})` : ''}`);
+        failures.push(`lighthouse ${ff.name}/${f.key} = ${f.score} (need ≥${ff.min}) — top issues: ${audits.join('; ') || `see verify/lighthouse-${ff.name}.json`}`);
+      }
+    } catch (e) {
+      failures.push(`lighthouse (${ff.name}) failed to run: ${e.message} — ensure Chrome is available (chrome-launcher).`);
     }
-    writeFileSync(join(outDir, 'lighthouse.json'), JSON.stringify(runnerResult.lhr, null, 2));
-    report.checks.lighthouse = scores;
-    for (const f of lhFails) {
-      // surface the top opportunities/audits driving the low score
-      const audits = runnerResult.lhr.categories[f.key].auditRefs
-        .map((r) => runnerResult.lhr.audits[r.id])
-        .filter((a) => a && a.score !== null && a.score < 0.9 && a.scoreDisplayMode !== 'informative')
-        .sort((a, b) => (a.score ?? 1) - (b.score ?? 1))
-        .slice(0, 4)
-        .map((a) => `${a.title}${a.displayValue ? ` (${a.displayValue})` : ''}`);
-      failures.push(`lighthouse ${f.key} = ${f.score} (need ≥${LH_MIN}) — top issues: ${audits.join('; ') || 'see verify/lighthouse.json'}`);
-    }
-  } catch (e) {
-    failures.push(`lighthouse failed to run: ${e.message} — ensure Chrome is available (chrome-launcher).`);
   }
 }
 
